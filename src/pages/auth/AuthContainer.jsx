@@ -554,7 +554,7 @@ const AuthContainer = ({ initialView = "login" }) => {
                     disabled={isLoading}
                     value={formData.otp}
                     onChange={handleChange}
-                    className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/80 focus:border-indigo-650 dark:focus:border-cyan-400 focus:ring-4 focus:ring-indigo-650/10 dark:focus:ring-cyan-400/10 bg-slate-50/30 dark:bg-slate-955/20 text-slate-900 dark:text-white outline-none font-bold text-center text-2xl tracking-[0.25em] placeholder-slate-400 dark:placeholder-slate-600 transition-all disabled:opacity-50"
+                    className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/80 focus:border-indigo-650 dark:focus:border-cyan-400 focus:ring-4 focus:ring-indigo-650/10 dark:focus:ring-cyan-400/10 bg-slate-50/30 dark:bg-slate-955/20 text-slate-900 dark:text-white outline-none font-bold text-center text-2xl tracking-[0.25em] placeholder-slate-400 dark:placeholder-zinc-500 transition-all disabled:opacity-50"
                   />
                 </div>
 

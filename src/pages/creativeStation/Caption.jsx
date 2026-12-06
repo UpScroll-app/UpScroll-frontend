@@ -7,7 +7,7 @@ import nature from "../../assets/nature.png";
 import art_history from "../../assets/art_history.png";
 import spiritual from "../../assets/spiritual.png";
 import tragedies from "../../assets/tragedies.png";
-import adult from "../../assets/adult.png";
+// import adult from "../../assets/adult.png";
 import corporate from "../../assets/corporate.png";
 
 const categories = [
@@ -47,12 +47,12 @@ const categories = [
     desc: "Find the resilience and irony within the unpolished truths of life.",
     image: tragedies,
   },
-  {
-    id: "adult",
-    title: "Explicit Content",
-    desc: "Dive into spicy humor. Mature content ahead. Click responsibly.",
-    image: adult,
-  },
+  // {
+  //   id: "adult",
+  //   title: "Explicit Content",
+  //   desc: "Dive into spicy humor. Mature content ahead. Click responsibly.",
+  //   image: adult,
+  // },
   {
     id: "corporate",
     title: "Corporate Cringe",
@@ -105,8 +105,8 @@ const CaptionWriting = () => {
         formData.append("imageUrl", "");
         formData.append("caption", "");
         if (currentEmail) {
-        formData.append("email", currentEmail);
-      }
+          formData.append("email", currentEmail);
+        }
         const response = await fetch(
           `${import.meta.env.VITE_API_BASE_URL}/api/captions/evaluate`,
           {
@@ -129,7 +129,9 @@ const CaptionWriting = () => {
     setSelectedCtg(activity.title);
     try {
       // Send category and email to backend
-      const emailParam = currentEmail ? `&email=${encodeURIComponent(currentEmail)}` : "";
+      const emailParam = currentEmail
+        ? `&email=${encodeURIComponent(currentEmail)}`
+        : "";
       const response = await fetch(
         `${import.meta.env.VITE_API_BASE_URL}/api/captions/image?category=${activity.title}${emailParam}`,
         {
@@ -161,9 +163,7 @@ const CaptionWriting = () => {
         formData.append("email", currentEmail);
       }
 
-      
       const response = await fetch(
-        
         `${import.meta.env.VITE_API_BASE_URL}/api/captions/evaluate`,
         {
           method: "POST",
@@ -346,12 +346,12 @@ const CaptionWriting = () => {
                 Select a Category
               </p>
             </header>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 px-4">
+            <div className="flex flex-wrap justify-center gap-10 px-4">
               {categories.map((activity) => (
                 <div
                   key={activity.id}
                   onClick={() => handleFetchImg(activity)}
-                  className="group cursor-pointer bg-white dark:bg-zinc-900/40 border border-slate-200 dark:border-zinc-800/80 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:border-indigo-500 dark:hover:border-cyan-400 hover:scale-105 hover:shadow-xl flex flex-col h-full"
+                  className="w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(25%-1.875rem)] group cursor-pointer bg-white dark:bg-zinc-900/40 border border-slate-200 dark:border-zinc-800/80 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:border-indigo-500 dark:hover:border-cyan-400 hover:scale-105 hover:shadow-xl flex flex-col h-full"
                 >
                   {/* THE IMAGE SECTION */}
                   <div className="h-52 overflow-hidden relative">

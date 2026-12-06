@@ -5,17 +5,18 @@ const Footer = () => {
   return (
     <footer className="w-full bg-transparent text-slate-700 dark:text-zinc-300 border-t border-slate-200/40 dark:border-zinc-800/40 transition-colors duration-300 relative z-30 py-16 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-slate-200/40 dark:border-zinc-800/40 pb-12">
-        
         {/* Left Side branding */}
         <div className="md:col-span-6 space-y-5">
           <Link
             to="/"
-            className="inline-block font-extrabold text-2xl tracking-tighter uppercase italic bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-500 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent hover:opacity-85 transition-opacity"
+            className="inline-block font-extrabold text-2xl tracking-tighter uppercase italic bg-linear-to-r from-indigo-700 via-indigo-600 to-blue-500 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent hover:opacity-85 transition-opacity"
           >
             UpScroll
           </Link>
           <p className="text-slate-500 dark:text-zinc-400 text-sm max-w-md leading-relaxed">
-            Reclaim your attention. Engage with targeted, cognitive micro-actions and storytelling exercises that stimulate concentration and cognitive capacity.
+            Reclaim your attention. Engage with targeted, cognitive
+            micro-actions and storytelling exercises that stimulate
+            concentration and cognitive capacity.
           </p>
         </div>
 
@@ -62,7 +63,11 @@ const Footer = () => {
               aria-label="Twitter"
               className="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200/50 dark:border-zinc-800/80 bg-white/40 dark:bg-zinc-900/30 text-slate-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-500/30 dark:hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-300"
             >
-              <svg className="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 24 24">
+              <svg
+                className="w-4.5 h-4.5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
             </a>
@@ -88,25 +93,40 @@ const Footer = () => {
             </a>
           </div>
           <p className="text-xs text-slate-400 dark:text-zinc-500 italic pt-2">
-            With ❤️ <span className="font-extrabold text-slate-700 dark:text-zinc-300">Shweta</span> and{" "}
-            <span className="font-extrabold text-slate-700 dark:text-zinc-300">Tusharika</span>
+            With ❤️{" "}
+            <span className="font-extrabold text-slate-700 dark:text-zinc-300">
+              Shweta
+            </span>{" "}
+            and{" "}
+            <span className="font-extrabold text-slate-700 dark:text-zinc-300">
+              Tusharika
+            </span>
           </p>
         </div>
-
       </div>
 
       {/* Bottom Copyright */}
       <div className="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
         <p>
-          © 2026 <span className="text-indigo-600 dark:text-cyan-400 font-extrabold">UpScroll</span>. Crafted for focus.
+          © 2026{" "}
+          <span className="text-indigo-600 dark:text-cyan-400 font-extrabold">
+            UpScroll
+          </span>
+          . Crafted for focus.
         </p>
         <div className="flex gap-8">
-          <a href="/privacy" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+          <Link
+            to="/privacy"
+            className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+          >
             Privacy Policy
-          </a>
-          <a href="/terms" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+          </Link>
+          <Link
+            to="/terms"
+            className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+          >
             Terms of Service
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

@@ -18,7 +18,7 @@ const FactStation = () => {
     setLoading(true);
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/api/facts/random`
+        `${import.meta.env.VITE_API_BASE_URL}/api/facts/random`,
       );
       const data = await response.json();
       setFact({ text: data.text || data, id: data.id || Date.now() });
@@ -79,7 +79,7 @@ const FactStation = () => {
 
               <div className="mt-8 text-center">
                 <div className="h-1.5 w-32 bg-slate-200 dark:bg-zinc-800 mx-auto rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-indigo-500 to-blue-500 dark:from-violet-500 dark:to-cyan-400 w-2/3 animate-ping"></div>
+                  <div className="h-full bg-linear-to-r from-indigo-500 to-blue-500 dark:from-violet-500 dark:to-cyan-400 w-2/3 animate-ping"></div>
                 </div>
                 <p className="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-zinc-500">
                   Neural Sync: Active
@@ -97,12 +97,15 @@ const FactStation = () => {
               <h1 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter leading-[0.8] mb-4">
                 FACT
                 <br />
-                <span className="bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-violet-400 dark:to-cyan-400 bg-clip-text text-transparent pr-4">
+                <span className="bg-linear-to-r from-indigo-600 to-blue-500 dark:from-violet-400 dark:to-cyan-400 bg-clip-text text-transparent pr-4">
                   STATION
                 </span>
               </h1>
               <p className="text-slate-500 dark:text-zinc-500 font-bold uppercase tracking-widest text-xs">
-                Welcome! <span className="text-indigo-600 dark:text-white font-bold">{username}</span>
+                Welcome!{" "}
+                <span className="text-indigo-600 dark:text-white font-bold">
+                  {username}
+                </span>
               </p>
             </header>
 

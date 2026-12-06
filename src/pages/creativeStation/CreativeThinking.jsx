@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { PenTool, BookOpen, MessageSquare, Zap } from "lucide-react";
+import { PenTool, MessageSquare, Zap } from "lucide-react";
 
 const CreativeThinking = () => {
   const navigate = useNavigate();
@@ -11,17 +11,21 @@ const CreativeThinking = () => {
       desc: "Sharpen your wit by creating high-impact captions for diverse imagery.",
       path: "/activities/creative/caption",
       badge: "Humor & Wit",
-      cardStyles: "hover:border-blue-500/30 dark:hover:border-blue-500/30 border-slate-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/30 backdrop-blur-md hover:shadow-blue-500/10",
-      iconContainer: "bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
+      cardStyles:
+        "hover:border-blue-500/30 dark:hover:border-blue-500/30 border-slate-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/30 backdrop-blur-md hover:shadow-blue-500/10",
+      iconContainer:
+        "bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
     },
     {
-      title: "Finish the Story",
-      icon: <BookOpen size={28} />,
-      desc: "We give you the spark; you build the flame. Complete the narrative arc.",
-      path: "/activities/creative/story",
-      badge: "Narrative",
-      cardStyles: "hover:border-rose-500/30 dark:hover:border-rose-500/30 border-slate-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/30 backdrop-blur-md hover:shadow-rose-500/10",
-      iconContainer: "bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400",
+      title: "Think Aloud",
+      icon: <Zap size={28} />,
+      desc: "Speak your thoughts aloud to enhance cognitive processing and verbal articulation.",
+      path: "/activities/creative/thinkaloud",
+      badge: "Articulation",
+      cardStyles:
+        "hover:border-rose-500/30 dark:hover:border-rose-500/30 border-slate-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/30 backdrop-blur-md hover:shadow-rose-500/10",
+      iconContainer:
+        "bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400",
     },
     {
       title: "Journaling",
@@ -29,8 +33,10 @@ const CreativeThinking = () => {
       desc: "Digital detox through deep reflection and structured thought dumping.",
       path: "/activities/creative/journal",
       badge: "Reflection",
-      cardStyles: "hover:border-cyan-500/30 dark:hover:border-cyan-500/30 border-slate-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/30 backdrop-blur-md hover:shadow-cyan-500/10",
-      iconContainer: "bg-cyan-100 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400",
+      cardStyles:
+        "hover:border-cyan-500/30 dark:hover:border-cyan-500/30 border-slate-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/30 backdrop-blur-md hover:shadow-cyan-500/10",
+      iconContainer:
+        "bg-cyan-100 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400",
     },
   ];
 
@@ -43,7 +49,7 @@ const CreativeThinking = () => {
       <div className="max-w-6xl mx-auto relative z-10 ">
         <header className="mb-20 space-y-4">
           <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-center">
-            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-500 dark:from-violet-400 dark:via-fuchsia-400 dark:to-cyan-400 bg-clip-text text-transparent drop-shadow-sm pr-4">
+            <span className="bg-linear-to-r from-indigo-600 via-violet-600 to-blue-500 dark:from-violet-400 dark:via-fuchsia-400 dark:to-cyan-400 bg-clip-text text-transparent drop-shadow-sm pr-4">
               Creative Thinking
             </span>
           </h1>

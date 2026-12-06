@@ -599,7 +599,7 @@ const Home = () => {
                 }}
                 className={`reveal-on-scroll group relative rounded-[2.2rem] border border-slate-200/50 dark:border-zinc-800/80 p-8 glass-panel gradient-border-wrapper shadow-[0_20px_50px_rgba(0,0,0,0.015)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.15)] cursor-pointer hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 overflow-hidden ${act.cardStyles}`}
               >
-                {/* Interactive inner gradients */}
+                {/* Interactive inner gradients*/}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-indigo-500/5 to-transparent rounded-full blur-xl group-hover:scale-150 transition-transform duration-700 pointer-events-none"></div>
 
                 <div className="flex justify-between items-start mb-8 relative z-10">
@@ -625,7 +625,7 @@ const Home = () => {
                   {act.description}
                 </p>
 
-                {/* Progress bar animation */}
+                {/* Progress bar animation*/}
                 <div className="w-full h-1 bg-slate-200/50 dark:bg-zinc-800/80 rounded-full overflow-hidden relative z-10">
                   <div
                     className={`h-full w-1/4 ${act.progressBg} group-hover:w-full transition-all duration-1000 ease-out`}
