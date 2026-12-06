@@ -15,7 +15,7 @@ const StorySection = () => {
 
           <h3 className="text-4xl md:text-6xl font-black tracking-tighter italic text-slate-900 dark:text-white uppercase leading-[0.9]">
             Story Behind
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 pr-4">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 pr-4">
               {" "}
               UpScroll
             </span>
@@ -25,8 +25,10 @@ const StorySection = () => {
         {/* Main Content */}
         <div className="space-y-8 text-base md:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed font-light">
           <p>
-            <span className="bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent font-extrabold">UpScroll</span> didn't
-            start in a boardroom; it started with a question about how we
+            <span className="bg-linear-to-r from-indigo-600 to-blue-500 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent font-extrabold">
+              UpScroll
+            </span>{" "}
+            didn't start in a boardroom; it started with a question about how we
             interact with the digital world. We realized that most platforms
             were built to keep you scrolling down, lost in an endless loop of
             noise designed to harvest attention. We wanted to build something
@@ -37,7 +39,11 @@ const StorySection = () => {
             Our mission is to elevate the digital experience by prioritizing
             clarity and intent. We believe technology should serve your will,
             not your impulses. What began as a late-night collaboration between
-            <span className="text-slate-900 dark:text-white font-bold"> Shweta Singh</span> and
+            <span className="text-slate-900 dark:text-white font-bold">
+              {" "}
+              Shweta Singh
+            </span>{" "}
+            and
             <span className="text-slate-900 dark:text-white font-bold">
               {" "}
               Tusharika Srivastava

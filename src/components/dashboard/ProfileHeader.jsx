@@ -68,7 +68,7 @@ function Avatar({ src, name, size = "md", onClick }) {
         />
       ) : (
         <div
-          className={`${cls} rounded-full flex items-center justify-center font-black text-white bg-gradient-to-br from-[#00F2FE] via-[#818CF8] to-[#C084FC] ring-2 ring-purple-500/30 shadow-md select-none`}
+          className={`${cls} rounded-full flex items-center justify-center font-black text-white bg-linear-to-br from-[#00F2FE] via-[#818CF8] to-[#C084FC] ring-2 ring-purple-500/30 shadow-md select-none`}
         >
           {getInitials(name)}
         </div>
@@ -86,7 +86,9 @@ function Avatar({ src, name, size = "md", onClick }) {
 
 function EditProfileModal({ profile, onClose, onSaved }) {
   const [username, setUsername] = useState(profile?.username ?? "");
-  const [avatarPreview, setAvatarPreview] = useState(profile?.avatarUrl ?? null);
+  const [avatarPreview, setAvatarPreview] = useState(
+    profile?.avatarUrl ?? null,
+  );
   const [avatarFile, setAvatarFile] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -123,7 +125,11 @@ function EditProfileModal({ profile, onClose, onSaved }) {
       try {
         saved = await updateProfile({ username: username.trim() });
       } catch {
-        saved = { ...profile, username: username.trim(), avatarUrl: newAvatarUrl };
+        saved = {
+          ...profile,
+          username: username.trim(),
+          avatarUrl: newAvatarUrl,
+        };
       }
 
       localStorage.setItem("username", username.trim());
@@ -156,7 +162,12 @@ function EditProfileModal({ profile, onClose, onSaved }) {
 
         {/* Avatar */}
         <div className="flex flex-col items-center gap-2.5 mb-6">
-          <Avatar src={avatarPreview} name={username} size="lg" onClick={() => fileRef.current?.click()} />
+          <Avatar
+            src={avatarPreview}
+            name={username}
+            size="lg"
+            onClick={() => fileRef.current?.click()}
+          />
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
@@ -195,7 +206,7 @@ function EditProfileModal({ profile, onClose, onSaved }) {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 text-white font-black text-xs uppercase tracking-widest rounded-full hover:opacity-90 transition-all cursor-pointer disabled:opacity-50"
+          className="w-full flex items-center justify-center gap-2 py-3 bg-linear-to-r from-indigo-600 via-purple-600 to-cyan-500 text-white font-black text-xs uppercase tracking-widest rounded-full hover:opacity-90 transition-all cursor-pointer disabled:opacity-50"
         >
           {saving ? (
             <>
@@ -250,7 +261,7 @@ export default function ProfileHeader({ profile, onProfileUpdate, onLogout }) {
 
             <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {profile.email && (
-                <span className="truncate max-w-[200px] text-slate-500 dark:text-slate-400">
+                <span className="truncate max-w-50 text-slate-500 dark:text-slate-400">
                   {profile.email}
                 </span>
               )}

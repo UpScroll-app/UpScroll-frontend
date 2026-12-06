@@ -9,7 +9,10 @@ const UpScrollTeam = () => {
         {/* Header Section */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase italic">
-            The Minds Behind <span className="bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent font-extrabold">UpScroll</span>
+            The Minds Behind{" "}
+            <span className="bg-linear-to-r from-indigo-600 to-blue-500 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent font-extrabold">
+              UpScroll
+            </span>
           </h2>
           <p className="mt-4 text-slate-500 dark:text-zinc-400 max-w-2xl mx-auto font-medium">
             A collection of strategists, storytellers, and architects building
@@ -28,14 +31,16 @@ const UpScrollTeam = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-            <h4 className="text-2xl font-bold text-slate-900 dark:text-white">Shweta Singh</h4>
+            <h4 className="text-2xl font-bold text-slate-900 dark:text-white">
+              Shweta Singh
+            </h4>
             <p className="text-indigo-600 dark:text-indigo-400 font-medium italic mb-6">
               — The Interface Alchemist
             </p>
             <div className="space-y-4 text-slate-600 dark:text-zinc-300 leading-relaxed text-sm lg:text-base font-light">
               <p>
                 Shweta lives in the high-stakes gap between "abstract strategy"
-                and the screens you actually touch. As the lead builder of
+                and the screens you actually touch. As the frontend developer of
                 UpScroll, she is a self-proclaimed pixel-perfectionist who
                 refuses to let digital tools be anything less than seamless.
               </p>
