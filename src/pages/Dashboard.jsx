@@ -140,7 +140,7 @@ export default function Dashboard() {
         <CalendarModal
           open={calendarOpen}
           onClose={() => setCalendarOpen(false)}
-          // streaks={streaks}
+          streaks={streaks}
           calendar={calendar}
         />
       </div>

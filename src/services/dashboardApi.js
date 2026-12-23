@@ -114,7 +114,12 @@ export async function fetchAura() {
  */
 export async function fetchStreaks(year, month) {
   try {
-    return await apiFetch(`/api/dashboard/streaks?year=${year}&month=${month}`);
+    const data = await apiFetch(
+      `/api/dashboard/streaks?year=${year}&month=${month}`,
+    );
+    // ── TEMPORARY DEBUG LOGGING (remove after verifying fire icons) ───────
+    console.log("[fetchStreaks DEBUG] raw /api/dashboard/streaks response:", data);
+    return data;
   } catch {
     return {
       currentStreak: 0,

@@ -52,13 +52,16 @@ export default function AuraSection({ aura }) {
 
       {/* Points row */}
       <div className="flex items-center gap-3.5 mt-2.5">
-        <span className="text-4xl md:text-5xl font-black italic tracking-tight bg-linear-to-r from-[#00F2FE] via-[#38BDF8] to-[#C084FC] bg-clip-text text-transparent select-none">
+        <span className="text-4xl md:text-5xl p-2 font-black italic tracking-tight bg-linear-to-r from-[#00F2FE] via-[#38BDF8] to-[#C084FC] bg-clip-text text-transparent select-none">
           <AnimatedCount value={totalAuraPoints} />
         </span>
 
         {/* Purple lightning badge beside points */}
         <div className="w-8 h-8 rounded-xl bg-violet-50 dark:bg-[#231A3D] border border-violet-300/50 dark:border-purple-500/25 flex items-center justify-center text-violet-600 dark:text-purple-400 shadow-sm shrink-0">
-          <Zap size={15} className="fill-violet-300/40 dark:fill-purple-400/30 text-violet-600 dark:text-purple-400" />
+          <Zap
+            size={15}
+            className="fill-violet-300/40 dark:fill-purple-400/30 text-violet-600 dark:text-purple-400"
+          />
         </div>
       </div>
 

@@ -12,6 +12,11 @@
 
 import React, { useMemo } from "react";
 import { Flame, ArrowRight } from "lucide-react";
+import {
+  nowInDisplayZone,
+  toDateStr,
+  zonedDateKey,
+} from "../../utils/calendarUtils";
 
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
@@ -20,9 +25,15 @@ const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
  * Matches the reference layout (Mon 12, Tue 13, Wed 14, Thu 15, Fri 16, Sat 17, Sun 18).
  */
 function getRecent7Days(activeDates = []) {
-  const activeSet = new Set(activeDates);
-  const now = new Date();
-  const todayStr = now.toISOString().slice(0, 10);
+  const activeSet = new Set(
+    activeDates
+      .map((d) => (typeof d === "string" ? d.slice(0, 10) : null))
+      .filter(Boolean),
+  );
+  // Reference "now" is in Asia/Kolkata so the 7-day window and the Today
+  // highlight can never drift across the UTC/IST midnight boundary.
+  const now = nowInDisplayZone();
+  const todayStr = zonedDateKey(now);
 
   // We want a stable 7-day window. If today is Sunday (day 0), adjust.
   // Standard Monday-to-Sunday week containing today:
@@ -36,7 +47,11 @@ function getRecent7Days(activeDates = []) {
   for (let i = 0; i < 7; i++) {
     const d = new Date(monday);
     d.setDate(monday.getDate() + i);
-    const dateStr = d.toISOString().slice(0, 10);
+    const dateStr = toDateStr(
+      d.getFullYear(),
+      d.getMonth() + 1,
+      d.getDate(),
+    );
     const isToday = dateStr === todayStr;
 
     // Check if this date is in activeSet

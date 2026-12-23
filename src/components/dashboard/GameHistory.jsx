@@ -33,6 +33,12 @@ import {
   Star,
 } from "lucide-react";
 import { fetchAllHistory } from "../../services/dashboardApi";
+import Modal from "../ui/Modal";
+import {
+  formatDisplayDateTime,
+  parseApiTimestamp,
+  relativeDayLabel,
+} from "../../utils/calendarUtils";
 
 // ─── Activity Meta ────────────────────────────────────────────────────────────
 
@@ -62,6 +68,18 @@ const ACTIVITY_META = {
     icon: <Box size={18} />,
     name: "Logic Blocks",
     color: "text-rose-400 bg-rose-500/10 border border-rose-500/20",
+  },
+
+  // Backend gameType values (e.g. "CAPTION_GAME") are normalized to these keys
+  caption_game: {
+    icon: <SquarePen size={18} />,
+    name: "Caption Game",
+    color: "text-emerald-400 bg-emerald-500/10 border border-emerald-500/20",
+  },
+  meditation: {
+    icon: <Sparkles size={18} />,
+    name: "Meditation",
+    color: "text-violet-400 bg-violet-500/10 border border-violet-500/20",
   },
 
   // Existing UpScroll activities
@@ -102,18 +120,50 @@ const ACTIVITY_META = {
   },
 };
 
-function getActivityMeta(type, customName) {
-  if (type && ACTIVITY_META[type]) return ACTIVITY_META[type];
+/**
+ * Resolve display metadata (icon, name, color) for a history entry.
+ * Uses the `gameType` field from the API (e.g. "CAPTION_GAME"), falling back
+ * to legacy `activityType` / `gameName`. Unknown or missing types degrade
+ * gracefully to a prettified type or the generic "Activity" label.
+ */
+function getActivityMeta(item) {
+  const rawType = item?.gameType || item?.activityType || null;
 
-  // Try matching by name
-  if (customName) {
-    const key = customName.toLowerCase().replace(/\s+/g, "_");
+  if (rawType) {
+    const key = String(rawType).toLowerCase();
     if (ACTIVITY_META[key]) return ACTIVITY_META[key];
+
+    // Try matching by name for legacy records
+    if (item?.gameName) {
+      const nameKey = item.gameName.toLowerCase().replace(/\s+/g, "_");
+      if (ACTIVITY_META[nameKey]) return ACTIVITY_META[nameKey];
+    }
+
+    // Unknown type: prettify it ("CAPTION_GAME" -> "Caption Game")
+    const pretty = String(rawType)
+      .replace(/[_-]+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase())
+      .trim();
+    if (pretty) {
+      return {
+        icon: <Star size={18} />,
+        name: pretty,
+        color: "text-slate-400 bg-slate-800 border border-slate-700",
+      };
+    }
+  }
+
+  if (item?.gameName) {
+    return {
+      icon: <Star size={18} />,
+      name: item.gameName,
+      color: "text-slate-400 bg-slate-800 border border-slate-700",
+    };
   }
 
   return {
     icon: <Star size={18} />,
-    name: customName || "Activity",
+    name: "Activity",
     color: "text-slate-400 bg-slate-800 border border-slate-700",
   };
 }
@@ -122,34 +172,21 @@ function getActivityMeta(type, customName) {
 
 function formatDateTime(item) {
   if (item.completedText) return item.completedText;
-  if (!item.completedAt) return "Recently";
-  try {
-    const d = new Date(item.completedAt);
-    const now = new Date();
-    const isToday = d.toDateString() === now.toDateString();
+  const parsed = parseApiTimestamp(item.playedAt || item.completedAt);
+  if (!parsed) return "Recently";
 
-    const yesterday = new Date(now);
-    yesterday.setDate(now.getDate() - 1);
-    const isYesterday = d.toDateString() === yesterday.toDateString();
+  // Relative labels and the absolute time are BOTH computed in Asia/Kolkata
+  // so a 11:55 PM IST activity can never leak into the next calendar day.
+  const label = relativeDayLabel(parsed);
+  const timeStr = formatDisplayDateTime(parsed);
 
-    const timeStr = d.toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    });
-
-    if (isToday) return `Today, ${timeStr}`;
-    if (isYesterday) return `Yesterday, ${timeStr}`;
-
-    return `${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${timeStr}`;
-  } catch {
-    return "Recently";
-  }
+  if (label) return `${label}, ${timeStr}`;
+  return timeStr;
 }
 
 // ─── Full Game History Modal ──────────────────────────────────────────────────
 
-function ViewAllModal({ onClose }) {
+function ViewAllModal({ open, onClose }) {
   const [page, setPage] = useState(1);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -170,19 +207,19 @@ function ViewAllModal({ onClose }) {
   };
 
   React.useEffect(() => {
-    load(1);
-  }, []);
+    if (open) load(1);
+  }, [open]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-      <div
-        className="w-full max-w-2xl max-h-[85vh] flex flex-col bg-white/90 dark:bg-[#121424] rounded-3xl border border-slate-200/70 dark:border-[#1F233E] shadow-2xl overflow-hidden animate-slide-up"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Modal open={open} onClose={onClose} maxWidth="max-w-2xl">
+      <div className="flex flex-col max-h-[85dvh] bg-white/90 dark:bg-[#121424] rounded-3xl border border-slate-200/70 dark:border-[#1F233E] shadow-2xl overflow-hidden animate-slide-up">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-200/70 dark:border-[#1F233E]">
+        <div className="flex items-center justify-between p-6 border-b border-slate-200/70 dark:border-[#1F233E] shrink-0">
           <div className="flex items-center gap-2.5">
-            <History size={18} className="text-violet-600 dark:text-purple-400" />
+            <History
+              size={18}
+              className="text-violet-600 dark:text-purple-400"
+            />
             <h3 className="text-base font-black uppercase italic tracking-tight text-slate-900 dark:text-white">
               Full Game History
             </h3>
@@ -199,7 +236,10 @@ function ViewAllModal({ onClose }) {
         <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3 custom-scrollbar">
           {loading && (
             <div className="flex justify-center items-center py-16">
-              <Loader2 size={24} className="animate-spin text-violet-600 dark:text-purple-400" />
+              <Loader2
+                size={24}
+                className="animate-spin text-violet-600 dark:text-purple-400"
+              />
             </div>
           )}
           {error && (
@@ -211,14 +251,17 @@ function ViewAllModal({ onClose }) {
             !loading &&
             (data.activities.length === 0 ? (
               <div className="text-center py-16 space-y-2">
-                <History size={32} className="mx-auto text-slate-400 dark:text-slate-600 mb-2" />
+                <History
+                  size={32}
+                  className="mx-auto text-slate-400 dark:text-slate-600 mb-2"
+                />
                 <p className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                   No activities yet
                 </p>
               </div>
             ) : (
               data.activities.map((item) => {
-                const meta = getActivityMeta(item.activityType, item.gameName);
+                const meta = getActivityMeta(item);
                 return (
                   <div
                     key={item.id}
@@ -232,7 +275,7 @@ function ViewAllModal({ onClose }) {
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                          {item.gameName || meta.name}
+                          {meta.name || item.gameName}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                           {item.level ? `Level ${item.level}` : "Completed"}
@@ -264,7 +307,7 @@ function ViewAllModal({ onClose }) {
 
         {/* Pagination */}
         {data && data.totalPages > 1 && (
-          <div className="flex items-center justify-between p-4 border-t border-slate-200/70 dark:border-[#1F233E]">
+          <div className="flex items-center justify-between p-4 border-t border-slate-200/70 dark:border-[#1F233E] shrink-0">
             <button
               onClick={() => load(page - 1)}
               disabled={page <= 1 || loading}
@@ -285,7 +328,7 @@ function ViewAllModal({ onClose }) {
           </div>
         )}
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -311,7 +354,10 @@ export default function GameHistory({ history }) {
         {/* Entries list */}
         {activities.length === 0 ? (
           <div className="py-10 text-center space-y-2">
-            <History size={28} className="mx-auto text-slate-400 dark:text-slate-600 mb-1" />
+            <History
+              size={28}
+              className="mx-auto text-slate-400 dark:text-slate-600 mb-1"
+            />
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               No games played yet
             </p>
@@ -322,7 +368,7 @@ export default function GameHistory({ history }) {
         ) : (
           <div className="space-y-3.5">
             {activities.map((item) => {
-              const meta = getActivityMeta(item.activityType, item.gameName);
+              const meta = getActivityMeta(item);
 
               return (
                 <div
@@ -338,7 +384,7 @@ export default function GameHistory({ history }) {
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
-                        {item.gameName || meta.name}
+                        {meta.name || item.gameName}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
                         {item.level ? `Level ${item.level}` : "Completed"}
@@ -380,7 +426,9 @@ export default function GameHistory({ history }) {
       </div>
 
       {/* Modal */}
-      {modalOpen && <ViewAllModal onClose={() => setModalOpen(false)} />}
+      {modalOpen && (
+        <ViewAllModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      )}
     </>
   );
 }

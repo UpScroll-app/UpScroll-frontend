@@ -20,9 +20,15 @@
  *   • Multiple activities on the same day count as one active day.
  */
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { ChevronLeft, ChevronRight, Flame, Trophy, Zap } from "lucide-react";
-import { buildCalendarGrid, toDateStr } from "../../utils/calendarUtils";
+import {
+  buildCalendarGrid,
+  nowInDisplayZone,
+  toDateStr,
+  zonedDateKey,
+} from "../../utils/calendarUtils";
+import { buildStreakSet } from "../../utils/streakUtils";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -94,10 +100,28 @@ export default function ActivityCalendar({ streaks, calendar }) {
     calendar ?? {};
 
   const activeSet = useMemo(
-    () => new Set(streaks?.activeDates ?? []),
-    [streaks?.activeDates],
+    () => buildStreakSet(streaks?.activeDates ?? streaks?.activities ?? []),
+    [streaks?.activeDates, streaks?.activities],
   );
   const cells = useMemo(() => buildCalendarGrid(year, month), [year, month]);
+
+  // ── TEMPORARY DEBUG LOGGING (remove after verifying fire icons) ──────────
+  useEffect(() => {
+    const source = streaks?.activeDates ?? streaks?.activities ?? [];
+    const activeKeys = [...activeSet];
+    console.group("[ActivityCalendar DEBUG]");
+    console.log("streaks prop:", streaks);
+    console.log("raw activeDates/activities from API:", source);
+    console.log("resolved active-day Set (YYYY-MM-DD, Asia/Kolkata):", activeKeys);
+    if (year && month) {
+      const sample = cells.filter(Boolean).slice(0, 5);
+      sample.forEach((day) => {
+        const key = toDateStr(year, month, day);
+        console.log(`cell ${key} → activeSet.has(${key}) =`, activeSet.has(key));
+      });
+    }
+    console.groupEnd();
+  }, [streaks, activeSet, cells, year, month]);
 
   if (!year || !month) {
     return (
@@ -112,12 +136,11 @@ export default function ActivityCalendar({ streaks, calendar }) {
   const currentStreak = streaks?.currentStreak ?? 0;
   const longestStreak = streaks?.longestStreak ?? 0;
 
-  const today = new Date();
-  const todayStr = toDateStr(
-    today.getFullYear(),
-    today.getMonth() + 1,
-    today.getDate(),
-  );
+  // "Today" is determined in the display timezone (Asia/Kolkata), not the
+  // browser's timezone or UTC — otherwise the highlight can land on the wrong
+  // day for users outside UTC.
+  const today = nowInDisplayZone();
+  const todayStr = zonedDateKey(today);
 
   return (
     <div className="rounded-3xl bg-white/60 dark:bg-zinc-900/40 backdrop-blur-xl border border-slate-200/60 dark:border-zinc-800/60 shadow-lg p-2 md:p-5 relative overflow-hidden">

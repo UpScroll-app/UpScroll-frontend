@@ -9,10 +9,18 @@
 
 import React from "react";
 import { Flame, Trophy, Zap } from "lucide-react";
+import {
+  computeCurrentStreak,
+  computeLongestStreak,
+} from "../../utils/streakUtils";
 
 export default function StreakStats({ streaks }) {
-  const currentStreak = streaks?.currentStreak ?? 0;
-  const longestStreak = streaks?.longestStreak ?? 0;
+  // Statistics are recomputed from activeDates with the SAME shared helpers
+  // the calendar uses, so the numbers can never disagree with the 🔥 icons.
+  const currentStreak =
+    streaks?.currentStreak ?? computeCurrentStreak(streaks?.activeDates ?? []);
+  const longestStreak =
+    streaks?.longestStreak ?? computeLongestStreak(streaks?.activeDates ?? []);
   const daysActive = streaks?.activeDates?.length ?? 0;
 
   return (
